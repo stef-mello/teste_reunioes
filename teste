@@ -156,7 +156,7 @@
 <script>
 /* ===================== CONFIGURAÇÃO ===================== */
 const CONFIG = {
-  logoUrl: '',            // Ex.: 'logo.png' (mesma pasta do index.html). Vazio = mostra o placeholder.
+  logoUrl: 'color_logo_with_background.png',            // Ex.: 'logo.png' (mesma pasta do index.html). Vazio = mostra o placeholder.
   intervalMs: 1000,       // intervalo entre pings
   timeoutMs: 3000,        // sem resposta nesse prazo = falha
   longOutageMs: 5000,     // queda considerada "longa" no diagnóstico
