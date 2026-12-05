@@ -162,11 +162,11 @@ const CONFIG = {
   longOutageMs: 5000,     // queda considerada "longa" no diagnóstico
   contact: { name: 'Steferson Dias Mello', whatsapp: '(35) 99132-0174', email: 'steferson@yahoo.com' },
   platforms: {
-    meet:  { name: 'Google Meet',     url: 'https://www.google.com/generate_204',   limitMs: 100, lossLimitPct: 2 },
-    teams: { name: 'Microsoft Teams', url: 'https://www.microsoft.com/favicon.ico', limitMs: 100, lossLimitPct: 1 },
-    zoom:  { name: 'Zoom',            url: 'https://zoom.us/favicon.ico',           limitMs: 150, lossLimitPct: 2 }
+  meet:  { name: 'Google Meet',     url: 'https://www.google.com/generate_204',   limitMs: 100, overheadMs: 20,  lossLimitPct: 2 },
+  teams: { name: 'Microsoft Teams', url: 'https://www.microsoft.com/favicon.ico', limitMs: 100, overheadMs: 46,  lossLimitPct: 1 },
+  zoom:  { name: 'Zoom',            url: 'https://zoom.us/favicon.ico',           limitMs: 150, overheadMs: 147, lossLimitPct: 2 }
   }
-};
+  };
 
 /* ===================== WEB WORKER (medição) ===================== */
 function workerMain() {
