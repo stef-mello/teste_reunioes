@@ -260,7 +260,7 @@ function startTest() {
   session = {
     client: $('clientName').value.trim(),
     connection: $('connType').value,
-    platformKey: key, platform: p
+    platformKey: key, platform: { ...p, limitMs: p.limitMs + (p.overheadMs || 0) }
   };
   samples = [];
   startedAt = Date.now();
