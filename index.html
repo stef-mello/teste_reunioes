@@ -173,20 +173,18 @@ function workerMain() {
   let running = false, ctrl = null;
 
   async function probe(url, timeout) {
-    ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), timeout);
-    const sep = url.indexOf('?') >= 0 ? '&' : '?';
-    const t0 = performance.now();
-    try {
-      await fetch(url + sep + 'cb=' + Date.now() + Math.random().toString(36).slice(2),
-        { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
-      return { ok: true, ms: performance.now() - t0 };
-    } catch (e) {
-      return { ok: false, ms: null };
-    } finally {
-      clearTimeout(timer);
-    }
+  ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout);
+  const t0 = performance.now();
+  try {
+    await fetch(url, { method: 'HEAD', mode: 'no-cors', signal: ctrl.signal });
+    return { ok: true, ms: performance.now() - t0 };
+  } catch (e) {
+    return { ok: false, ms: null };
+  } finally {
+    clearTimeout(timer);
   }
+}
 
   self.onmessage = async (e) => {
     const m = e.data;
